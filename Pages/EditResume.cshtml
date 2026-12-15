@@ -1,0 +1,101 @@
+@page "/EditResume/{id}"
+@model EditResumeModel
+
+<div class="resume-detail-page">
+    <a class="resume-back-link" asp-page="/Resume" asp-route-id="@Model.Resume.Id">
+        ← Назад к резюме
+    </a>
+
+    <div class="resume-detail-card">
+        <h1>Редактирование резюме</h1>
+        <p class="edit-subtitle">Измените информацию и сохраните обновленные данные</p>
+
+        <form method="post" class="edit-resume-form">
+            <input type="hidden" asp-for="Resume.Id">
+
+            <div class="edit-field">
+                <label asp-for="Resume.Name">Имя и фамилия</label>
+                <input asp-for="Resume.Name" required>
+            </div>
+
+            <div class="edit-row-2">
+                <div class="edit-field">
+                    <label asp-for="Resume.Gender">Пол</label>
+                    <select asp-for="Resume.Gender" required>
+                        <option value="">Выберите пол</option>
+                        <option value="Мужской">Мужской</option>
+                        <option value="Женский">Женский</option>
+                    </select>
+                </div>
+
+                <div class="edit-field">
+                    <label asp-for="Resume.BirthDate">Дата рождения</label>
+                    <input asp-for="Resume.BirthDate" type="date" required>
+                </div>
+            </div>
+
+            <div class="edit-row-2">
+                <div class="edit-field">
+                    <label asp-for="Resume.Phone">Телефон</label>
+                    <input asp-for="Resume.Phone" required>
+                </div>
+
+                <div class="edit-field">
+                    <label asp-for="Resume.Email">Email</label>
+                    <input asp-for="Resume.Email" type="email" required>
+                </div>
+            </div>
+
+            <div class="edit-row-2">
+                <div class="edit-field">
+                    <label asp-for="Resume.Education">Образование</label>
+                    <select asp-for="Resume.Education" required>
+                        <option value="">Выберите образование</option>
+                        <option value="Среднее">Среднее</option>
+                        <option value="Среднее профессиональное">Среднее профессиональное</option>
+                        <option value="Неоконченное высшее">Неоконченное высшее</option>
+                        <option value="Высшее (Бакалавриат)">Высшее (Бакалавриат)</option>
+                        <option value="Высшее (Магистратура)">Высшее (Магистратура)</option>
+                    </select>
+                </div>
+
+                <div class="edit-field">
+                    <label asp-for="Resume.Course">Курс</label>
+                    <select asp-for="Resume.Course" required>
+                        <option value="1 курс">1 курс</option>
+                        <option value="2 курс">2 курс</option>
+                        <option value="3 курс">3 курс</option>
+                        <option value="4 курс">4 курс</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="edit-row-2">
+                <div class="edit-field">
+                    <label asp-for="Resume.Speciality">Специальность</label>
+                    <select asp-for="Resume.Speciality" required>
+                        <option value="">Выберите специальность</option>
+                        <option value="Программирование">Программирование</option>
+                        <option value="Дизайн">Дизайн</option>
+                        <option value="Маркетинг">Маркетинг</option>
+                    </select>
+                </div>
+
+                <div class="edit-field">
+                    <label asp-for="Resume.DesiredSalary">Желаемая зарплата (₽)</label>
+                    <input asp-for="Resume.DesiredSalary" type="number" min="0" step="1000" required>
+                </div>
+            </div>
+
+            <div class="edit-field">
+                <label asp-for="TechnologiesText">Технологии через запятую</label>
+                <input asp-for="TechnologiesText" placeholder="HTML/CSS, JavaScript, C#">
+                <small>Например: HTML/CSS, JavaScript, C#</small>
+            </div>
+
+            <button type="submit" class="btn-primary-custom">
+                Сохранить изменения
+            </button>
+        </form>
+    </div>
+</div>
